@@ -1,0 +1,106 @@
+/* Players, board, squares, pieces and coordinates */
+.players {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  padding: 4px 2px;
+  color: var(--muted);
+}
+.players b {
+  color: var(--text);
+}
+.mat {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.boardbox {
+  position: relative;
+  container-type: inline-size;
+}
+#board {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  width: 100%;
+  aspect-ratio: 1/1;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  user-select: none;
+}
+.sq {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1/1;
+  overflow: hidden;
+}
+.sq.l {
+  background: var(--light);
+}
+.sq.d {
+  background: var(--dark);
+}
+.sq.hl::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--last);
+  opacity: 0.45;
+}
+.sq.ha::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--alt);
+  opacity: 0.55;
+}
+.sq.chk {
+  background: radial-gradient(circle, #ff4d4d 0%, #e53e3e 35%, transparent 75%);
+}
+.pc {
+  position: relative;
+  z-index: 2;
+  font-size: min(10.5vw, 56px);
+  font-size: 10cqw;
+  line-height: 1;
+  font-family: 'Segoe UI Symbol', 'DejaVu Sans', 'Noto Sans Symbols2', 'Arial Unicode MS', sans-serif;
+}
+.pc.w {
+  color: #fff;
+  text-shadow:
+    0 0 2px #000,
+    0 0 2px #000,
+    0 1px 1px #000;
+}
+.pc.b {
+  color: #111;
+  text-shadow:
+    0 0 1px #fff,
+    0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.coord {
+  position: absolute;
+  font-size: 0.62rem;
+  font-weight: 700;
+  z-index: 3;
+  opacity: 0.8;
+}
+.coord.f {
+  right: 3px;
+  bottom: 1px;
+}
+.coord.r {
+  left: 3px;
+  top: 1px;
+}
+.sq.l .coord {
+  color: var(--dark);
+}
+.sq.d .coord {
+  color: var(--light);
+}

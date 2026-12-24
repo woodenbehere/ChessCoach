@@ -1,0 +1,16 @@
+/* Side-by-side: board left, commentary right. Board is sized to fit the screen height. */
+:root {
+  --bw: min(520px, calc(100vh - 210px), 56vw);
+  --bw: min(520px, calc(100dvh - 210px), 56vw);
+}
+@media (orientation: landscape) and (min-width: 560px), (min-width: 900px) {
+  .wrap {
+    grid-template-columns: max(220px, var(--bw)) minmax(0, 1fr);
+    max-width: 1400px;
+    align-items: start;
+  }
+  .left {
+    position: sticky;
+    top: 8px;
+  }
+}

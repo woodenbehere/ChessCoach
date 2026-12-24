@@ -1,0 +1,7 @@
+{
+  "engine": "The chess rules: the board, attacks, every legal move, check and mate, and move notation (SAN)",
+  "data": "The game itself: its moves, and the coaching note for every move",
+  "review": "Turning the game and its better lines into board positions; the rating scale and piece symbols",
+  "ui": "Drawing the screen: the board, the coaching panel, the move list and the better-line bar",
+  "app": "The buttons and keys, start-up, offline support and the install button"
+}

@@ -1,0 +1,35 @@
+/* Phone held sideways: compact header and controls so the board gets the room */
+@media (orientation: landscape) and (max-height: 600px) {
+  :root {
+    --bw: min(520px, calc(100vh - 150px), 56vw);
+    --bw: min(520px, calc(100dvh - 150px), 56vw);
+  }
+  header {
+    padding: 4px 12px 0;
+  }
+  header h1 {
+    font-size: 0.92rem;
+  }
+  header .sub {
+    display: none;
+  }
+  .wrap {
+    padding-top: 4px;
+    gap: 12px;
+  }
+  .players {
+    padding: 2px;
+    font-size: 0.78rem;
+  }
+  .left .controls {
+    margin-top: 6px;
+    gap: 4px;
+  }
+  .left .controls button {
+    padding: 5px 6px;
+    font-size: 0.85rem;
+  }
+  .left input[type='range'] {
+    margin-top: 6px;
+  }
+}

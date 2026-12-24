@@ -1,6 +1,8 @@
 // Chess Game Coach service worker: caches the app so it works offline.
-// Bump CACHE_VERSION whenever you change any file so phones pick up the update.
-const CACHE_VERSION = 'chess-coach-v3';
+// VERSION is the one place the app's version lives: tools/version.mjs bumps it and the build copies it
+// into the page footer. A new VERSION gives a new cache name, so phones pick up the update.
+const VERSION = "chess-coach-v4";
+const CACHE_VERSION = VERSION;
 const ASSETS = [
   './',
   './index.html',
