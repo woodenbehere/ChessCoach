@@ -1,0 +1,25 @@
+{
+  "parts": [
+    { "id": "start", "title": "Start here", "icon": "📖", "blurb": "What the app does, how the code is laid out, how it's built, and the JavaScript it uses.",
+      "items": [{"chapter": "welcome"}, {"chapter": "the-app"}, {"chapter": "code-layout"}, {"chapter": "build-and-tools"}, {"chapter": "javascript-primer"}, {"folder": "project"}] },
+    { "id": "board", "title": "The board", "icon": "♟️", "blurb": "Sixty-four squares in one list: how a position is stored, drawn, flipped and kept square.",
+      "items": [{"chapter": "board-array"}, {"chapter": "drawing-the-board"}, {"chapter": "board-layout"}] },
+    { "id": "rules", "title": "Move rules", "icon": "⚖️", "blurb": "The chess engine: attacks, every move each piece can make, castling, en passant, promotion, check, mate and notation.",
+      "items": [{"chapter": "attacks-and-check"}, {"chapter": "generating-moves"}, {"chapter": "special-moves"}, {"chapter": "legal-moves"}, {"chapter": "move-notation"}, {"folder": "engine"}] },
+    { "id": "review", "title": "Game review", "icon": "🔁", "blurb": "Replaying the game into positions, exploring better lines, and the buttons, slider and move list.",
+      "items": [{"chapter": "replaying-the-game"}, {"chapter": "better-lines"}, {"chapter": "controls-and-move-list"}, {"folder": "review"}, {"folder": "ui"}] },
+    { "id": "coaching", "title": "The coaching", "icon": "🎓", "blurb": "The rating scale, how a move's note is built for both sides, and the game summary.",
+      "items": [{"chapter": "the-rating-scale"}, {"chapter": "writing-a-move-note"}, {"folder": "data"}] },
+    { "id": "around", "title": "Around the app", "icon": "📲", "blurb": "Working offline, installing to the home screen, and start-up.",
+      "items": [{"chapter": "offline-and-install"}, {"folder": "app"}] },
+    { "id": "look", "title": "The look", "icon": "🎨", "blurb": "Colours, the one- and two-column layouts, and every stylesheet.",
+      "items": [{"chapter": "styles"}, {"folder": "css"}] }
+  ],
+  "appendix": [
+    {"route": "examples", "title": "Live examples", "icon": "🧪"},
+    {"route": "issues", "title": "Optimizations & corrections", "icon": "🛠️"},
+    {"route": "index", "title": "Index of every function", "icon": "🔤"},
+    {"route": "gallery", "title": "Screenshot gallery", "icon": "🖼️"},
+    {"route": "status", "title": "What's explained so far", "icon": "✅"}
+  ]
+}

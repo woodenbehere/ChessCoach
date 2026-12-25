@@ -1,0 +1,103 @@
+{
+ "390-dark-1-home": {
+  "caption": "The opening screen: the board from Black's side, the controls and the how-to (iPhone width)",
+  "files": [
+   "ui/0310",
+   "ui/0300",
+   "app/0410",
+   "src/index.template",
+   "0010-base.css",
+   "0040-board.css",
+   "0050-controls.css"
+  ]
+ },
+ "390-dark-2-move-12": {
+  "caption": "12...axb5??: the last move in yellow, the Blunder badge, the commentary and both views",
+  "files": [
+   "ui/0320",
+   "data/0110",
+   "review/0200",
+   "0060-coaching-panel.css",
+   "0040-board.css"
+  ]
+ },
+ "390-dark-3-better-line": {
+  "caption": "Exploring the better line 12...Bxb5 13.Qc2: blue highlights, the bar with its move chips",
+  "files": [
+   "ui/0340",
+   "ui/0350",
+   "review/0210",
+   "0070-better-line.css"
+  ]
+ },
+ "390-dark-4-mate": {
+  "caption": "29...Bg2#: the mated king glows red; Black's line shows its captures and +2",
+  "files": [
+   "ui/0310",
+   "engine/0040",
+   "engine/0050",
+   "0040-board.css"
+  ]
+ },
+ "390-dark-5-summary": {
+  "caption": "The Game summary tab: the short version, turning points and lessons for each side",
+  "files": [
+   "src/index.template",
+   "app/0400",
+   "0080-move-list-and-summary.css"
+  ]
+ },
+ "390-light-1-home": {
+  "caption": "The same screen with the phone in light mode: the app stays dark",
+  "files": [
+   "0010-base.css"
+  ]
+ },
+ "390-light-2-move-12": {
+  "caption": "12...axb5?? with the phone in light mode",
+  "files": []
+ },
+ "390-light-3-better-line": {
+  "caption": "A better line with the phone in light mode",
+  "files": []
+ },
+ "390-light-4-mate": {
+  "caption": "The final mate with the phone in light mode",
+  "files": []
+ },
+ "390-light-5-summary": {
+  "caption": "The summary with the phone in light mode",
+  "files": []
+ },
+ "884-light-1-home": {
+  "caption": "Unfolded and held upright (884 px): one column, so the board alone fills the screen",
+  "files": [
+   "0010-base.css",
+   "0020-side-by-side.css"
+  ]
+ },
+ "884-light-2-move-12": {
+  "caption": "Unfolded and upright, at 12...axb5: the commentary is below the board",
+  "files": []
+ },
+ "884-light-3-better-line": {
+  "caption": "Unfolded and upright, exploring a better line",
+  "files": []
+ },
+ "884-light-4-mate": {
+  "caption": "Unfolded and upright, at the final mate",
+  "files": []
+ },
+ "884-light-5-summary": {
+  "caption": "Unfolded and upright, the summary tab",
+  "files": []
+ },
+ "884-light-6-landscape": {
+  "caption": "A phone held sideways (915 × 412): board left at the screen's height, commentary scrolling right",
+  "files": [
+   "0020-side-by-side.css",
+   "0030-phone-landscape.css",
+   "ui/0330"
+  ]
+ }
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chess Game Coach</title>
+<meta name="description" content="Move-by-move coaching review of Spryze713 vs jdparden, with better-move lines you can play out on the board.">
+<meta name="theme-color" content="#16181d">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Chess Coach">
+<style>
+/*@@CSS@@*/</style>
+</head>
+<body>
+<header>
+  <h1>Spryze713 (735) vs jdparden (772) — 0-1</h1>
+  <div class="sub">Chess.com · 10 min · 22 Nov 2026 · Black wins by checkmate on move 29</div>
+  <button id="installBtn" class="primary">⬇ Install app</button>
+</header>
+
+<div class="wrap">
+  <!-- LEFT: board -->
+  <div class="left">
+    <div class="players" id="topPlayer"></div>
+    <div class="boardbox"><div id="board"></div></div>
+    <div class="players" id="botPlayer"></div>
+    <div class="controls">
+      <button id="bStart" title="Start">⏮</button>
+      <button id="bPrev" title="Previous">◀</button>
+      <button id="bNext" class="primary" title="Next">▶</button>
+      <button id="bEnd" title="End">⏭</button>
+      <button id="bFlip" title="Flip board">⇅ Flip</button>
+    </div>
+    <input type="range" id="slider" min="0" max="58" value="0">
+  </div>
+
+  <!-- RIGHT: commentary -->
+  <div class="right" style="display:grid;gap:14px;align-content:start;min-width:0">
+    <div class="varbar" id="varbar">
+      <div><b style="color:var(--alt)">Exploring the better line</b> <span class="side" id="varInfo"></span></div>
+      <div class="chips" id="varChips"></div>
+      <div class="controls" style="margin-top:4px">
+        <button id="vPrev">◀ Step</button>
+        <button id="vNext" class="primary">Step ▶</button>
+        <button id="vExit">↩ Back to game</button>
+      </div>
+    </div>
+    <div class="panel" id="coach"></div>
+
+    <div class="panel">
+      <div class="tabs">
+        <button id="tMoves" class="on">Moves</button>
+        <button id="tSummary">Game summary</button>
+      </div>
+      <div id="paneMoves">
+        <div class="movelist" id="movelist"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div id="paneSummary" class="summary hidden">
+        <p><b>The short version:</b> both players spent the opening pushing pawns instead of developing pieces. White got the first big gift (your 12…axb5?? dropped the a8 rook when 12…Bxb5! won a whole knight). Then White handed material back with 19.Bxf5?. From there, Black's pawns on the e- and f-files plus the c6 bishop on the long diagonal did all the work, ending in a textbook mate with 29…Bg2#.</p>
+        <h2>Turning points</h2>
+        <ul>
+          <li><b>12.Bh3? / 12…axb5??</b> White left the b5 knight hanging; Black took it the wrong way and lost the a8 rook.</li>
+          <li><b>19.Bxf5?</b> White gave a bishop for one pawn. Material swung back to Black.</li>
+          <li><b>23.Qg5</b> White's only real threat of the game (Qg7#). Black defended well with 23…Nf5.</li>
+          <li><b>25.Rh3?!</b> White's rook took h3, the last free square for the g1 knight, which never moved all game.</li>
+          <li><b>27…e3+! 28…f2! 29…Bg2#</b> Pawns cleared the diagonal and took away escape squares, and the bishop finished it.</li>
+        </ul>
+        <h2>Lessons for Black (you)</h2>
+        <ul>
+          <li><b>Before recapturing, check every way to take.</b> 12…Bxb5 won a piece because the queen couldn't take back (a6 covered b5). 12…axb5 opened the a-file to your own rook.</li>
+          <li><b>Pawn moves open lines.</b> Whenever a pawn leaves a file or diagonal, look at what now points at your pieces.</li>
+          <li><b>Develop before you push.</b> By move 7 you had moved five pawns and no pieces. ...h5 and ...g6 also gave White the g5 square, which White's bishop and queen both used later.</li>
+          <li><b>Advanced pawns plus a long-diagonal bishop are a mating weapon.</b> You handled the finish perfectly.</li>
+        </ul>
+        <h2>Lessons for White</h2>
+        <ul>
+          <li>2.f3 and 4.h4 don't develop anything and weaken the king. 2.Nf3 is the natural move.</li>
+          <li>The g1 knight never moved. Undeveloped pieces don't defend, and in the end it was simply in the way of the king.</li>
+          <li>Early queen raids (9.Qa4+, 13.Qxa8) win material but leave the queen far from the king. Count what's left defending at home.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note">Commentary is a hand-annotated coaching review, not an engine evaluation. All moves and alternative lines are checked for legality by the board's built-in move logic.</div>
+  </div>
+</div>
+
+<footer>
+  Parden Web Apps · <a href="mailto:jdparden@gmail.com">jdparden@gmail.com</a> ·
+  <a href="https://venmo.com/u/James-Parden" target="_blank" rel="noopener">☕ Donate via Venmo (@James-Parden)</a> · v@@VERSION@@
+</footer>
+<noscript><p style="text-align:center;color:#f56565">JavaScript is turned off for this page, so the board can't load.</p></noscript>
+<script>
+window.addEventListener('error',e=>{const c=document.getElementById('coach');if(c)c.innerHTML='<p style="color:#f56565">Something went wrong loading the board: '+(e.message||'unknown error')+'</p>';});
+</script>
+<script>
+/*@@JS@@*/</script>
+</body>
+</html>

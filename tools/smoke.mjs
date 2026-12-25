@@ -144,7 +144,7 @@ for (const width of [344, 390, 884])
         throw new Error('the summary did not open');
     });
     await shot('5-summary', true);
-    if (width === 884 && scheme === 'dark')
+    if (width === 884 && scheme === 'light')
       await step('landscape phone', async () => {
         await pg.setViewportSize({ width: 915, height: 412 });
         await tap('#tMoves');

@@ -6,6 +6,8 @@ Use it: https://woodenbehere.github.io/chesscoach/
 
 Parden Web Apps 2026 · jdparden@gmail.com
 
+**Code Compendium:** https://woodenbehere.github.io/chesscoach/compendium/ explains every line of the code, with live examples of the chess logic you can edit and run (legal moves from a position, attacked squares, move notation). It installs as its own app (the knight with a CC seal).
+
 ## Working on the code
 
 The app is one page, `index.html`, but that file is **built** from the sources in `src/`. Edit `src/`, never `index.html`.
@@ -21,6 +23,8 @@ src/
   js/app/                  buttons and keys, start-up, offline and install
 tools/                     build, code map, version bump, smoke test
 CODEMAP.md                 every file and every function, with links (generated)
+compendium/                the Code Compendium app (built; its data is generated)
+docs/compendium/           the compendium's chapters and explanations (written by hand)
 sw.js                      offline cache; VERSION here is the app's version
 ```
 
@@ -53,7 +57,8 @@ Open the folder and accept the recommended extensions (Prettier and ESLint). The
 1. Edit `src/`.
 2. `node tools/version.mjs` (bumps `sw.js` and rebuilds).
 3. `node tools/codemap.mjs`, `npx eslint src/js`, `node tools/smoke.mjs`.
-4. Add a line to `CHANGELOG.md`, commit and push. GitHub runs the same checks on every push.
+4. Update the compendium: `node tools/compendium.mjs --status` lists explanations to review; see CLAUDE.md.
+5. Add a line to `CHANGELOG.md`, commit and push. GitHub runs the same checks on every push.
 
 ### Where to change things
 

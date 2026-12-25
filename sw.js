@@ -1,7 +1,7 @@
 // Chess Game Coach service worker: caches the app so it works offline.
 // VERSION is the one place the app's version lives: tools/version.mjs bumps it and the build copies it
 // into the page footer. A new VERSION gives a new cache name, so phones pick up the update.
-const VERSION = "chess-coach-v4";
+const VERSION = "chess-coach-v5";
 const CACHE_VERSION = VERSION;
 const ASSETS = [
   './',
@@ -29,6 +29,8 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
+  // The Code Compendium next door (compendium/) has its own service worker: leave its requests alone.
+  if (new URL(req.url).href.startsWith(new URL('compendium/', self.registration.scope).href)) return;
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req).then(res => {

@@ -1,0 +1,72 @@
+/* Coaching panel: move heading, badges, both sides' views, better-line box */
+.panel {
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 14px;
+}
+.movehead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.movehead .mv {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #111;
+}
+.side {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.comment {
+  margin: 10px 0 6px;
+}
+.view {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr;
+  margin-top: 8px;
+}
+@media (min-width: 560px) {
+  .view {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.view div {
+  background: var(--panel2);
+  border-radius: 8px;
+  padding: 9px 10px;
+  font-size: 0.88rem;
+}
+.view h4 {
+  margin: 0 0 4px;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.altbox {
+  margin-top: 12px;
+  border-left: 4px solid var(--alt);
+  background: #1b2633;
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+.altbox h3 {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+  color: var(--alt);
+}
+.altbox .line {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.95rem;
+  margin: 4px 0;
+}

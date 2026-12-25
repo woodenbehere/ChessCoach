@@ -1,0 +1,80 @@
+/* Move list, tabs, legend and game summary */
+.movelist {
+  display: grid;
+  grid-template-columns: 34px 1fr 1fr;
+  gap: 2px 6px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+  max-height: 300px;
+  overflow: auto;
+  padding-right: 4px;
+}
+.movelist .n {
+  color: var(--muted);
+  text-align: right;
+  padding: 3px 0;
+}
+.movelist .m {
+  padding: 3px 6px;
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+.movelist .m:hover {
+  background: var(--panel2);
+}
+.movelist .m.cur {
+  background: #3b4252;
+  outline: 1px solid #5a6375;
+}
+.ann {
+  font-weight: 700;
+}
+h2 {
+  font-size: 1rem;
+  margin: 0 0 8px;
+}
+.phase {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.summary p,
+.summary li {
+  font-size: 0.92rem;
+}
+.summary ul {
+  padding-left: 18px;
+  margin: 6px 0;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.tabs button {
+  flex: 0 1 auto;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+.tabs button.on {
+  background: #2b6cb0;
+  border-color: #2b6cb0;
+}
+.hidden {
+  display: none;
+}
+.note {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 10px;
+}
