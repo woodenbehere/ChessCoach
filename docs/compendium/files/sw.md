@@ -11,7 +11,7 @@ See [[offline-and-install|Offline and installing]].
 **Install**: save the assets, and take over at once (`skipWaiting`) rather than waiting for every open copy of the app to close.
 
 @@ "self.addEventListener('activate'"
-**Activate**: delete every cache whose name isn't this version's, and start handling the open pages (`clients.claim`).
+**Activate**: delete this app's own older caches (names starting `chess-coach-v`, checked by **`OWN_CACHE`**), and take charge of open pages straight away (`clients.claim`). All the Parden Web Apps share one address, `woodenbehere.github.io`, and so one set of caches; clearing only its own means an update to this app no longer deletes the other apps' offline copies, or the Code Compendium's.
 
 @@ "self.addEventListener('fetch'"
 **Every request:**

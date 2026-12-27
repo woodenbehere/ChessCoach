@@ -1,5 +1,9 @@
 # Changelog
 
+## v6 — 2026-12-27
+
+- An update to this app no longer clears the other Parden apps' offline copies. All the apps share one address (woodenbehere.github.io) and so one set of caches; the service worker now clears only this app's own old caches.
+
 ## v5 — Code Compendium
 - Added the Code Compendium at `compendium/`: every file explained (100%), chapters on the board, the move rules, game review and the coaching, 12 live examples of the chess logic, screenshots from the smoke test, and a list of 13 problems found while writing it (not yet fixed). It installs as its own app, with a CC seal on the knight icon.
 - The app's service worker leaves `compendium/` alone, so the two apps' offline copies don't mix.

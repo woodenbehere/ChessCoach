@@ -1,8 +1,11 @@
 // Chess Game Coach service worker: caches the app so it works offline.
 // VERSION is the one place the app's version lives: tools/version.mjs bumps it and the build copies it
 // into the page footer. A new VERSION gives a new cache name, so phones pick up the update.
-const VERSION = "chess-coach-v5";
+const VERSION = "chess-coach-v6";
 const CACHE_VERSION = VERSION;
+/* All the Parden Web Apps share one address (woodenbehere.github.io), so they share one set of caches:
+   clear only this app's own old caches, never another app's (or a compendium's). */
+const OWN_CACHE = k => k.startsWith('chess-coach-v');
 const ASSETS = [
   './',
   './index.html',
@@ -20,7 +23,7 @@ self.addEventListener('install', event => {
 
 self.addEventListener('activate', event => {
   event.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_VERSION).map(k => caches.delete(k))))
+    caches.keys().then(keys => Promise.all(keys.filter(k => OWN_CACHE(k) && k !== CACHE_VERSION).map(k => caches.delete(k))))
   );
   self.clients.claim();
 });
